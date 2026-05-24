@@ -3,80 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omniverse X | Official Creative Hub</title>
+    <title>OMNIVERSE X | Elite Intelligence Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #030712;
+            --accent: #00F5A0;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #0A0A0F; font-family: 'Inter', system-ui, sans-serif; color: #EDEDED; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1.5rem; }
-        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(0, 245, 160, 0.08), transparent 60%), radial-gradient(circle at 85% 70%, rgba(59, 130, 246, 0.06), transparent 55%); pointer-events: none; z-index: -1; }
-        .main-card { max-width: 1200px; width: 100%; background: rgba(10, 12, 18, 0.7); backdrop-filter: blur(10px); border-radius: 2rem; padding: 2.5rem; border: 1px solid rgba(0, 245, 160, 0.2); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
-        .flex-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(0, 245, 160, 0.2); padding-bottom: 1rem; }
-        .ceo-badge { background: linear-gradient(145deg, #00F5A0, #0EA5E9); padding: 0.4rem 1.2rem; border-radius: 30px; font-weight: 800; font-size: 0.65rem; color: #0A0A0F; text-transform: uppercase; }
-        .founder-name { font-size: 1.2rem; font-weight: 700; background: linear-gradient(120deg, #FFFFFF, #A5F3D0); -webkit-background-clip: text; color: transparent; }
-        .lang-group { background: #11131F; border-radius: 50px; padding: 0.2rem; display: flex; border: 1px solid #2D3A5E; }
-        .lang-btn { padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem; cursor: pointer; transition: 0.3s; color: #B9C3D9; }
-        .lang-btn.active { background: #00F5A0; color: #020617; }
-        h1 { font-size: 3.2rem; font-weight: 800; background: linear-gradient(to right, #FFF, #00F5A0); -webkit-background-clip: text; color: transparent; margin-bottom: 1rem; }
-        .mission { border-left: 4px solid #00F5A0; padding: 1rem; background: rgba(0, 245, 160, 0.05); border-radius: 0.5rem; margin-bottom: 2rem; line-height: 1.6; }
-        .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
-        .pillar { background: #0F111A; border-radius: 1.5rem; padding: 1.5rem; text-align: center; cursor: pointer; border: 1px solid #202536; transition: 0.3s; }
-        .pillar:hover { border-color: #00F5A0; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 245, 160, 0.1); }
-        .pillar-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
-        .footer-note { font-size: 0.75rem; color: #6B7280; text-align: center; }
-        @media (max-width: 768px) { .pillar-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        body {
+            background: radial-gradient(circle at 50% -20%, #111827, #030712);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container { width: 100%; max-width: 720px; }
+
+        .glass-card {
+            background: rgba(3, 7, 18, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 { font-weight: 800; font-size: 2.5rem; letter-spacing: -2px; margin-bottom: 8px; color: var(--text-main); }
+        p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 32px; }
+
+        .tabs { display: flex; gap: 16px; margin-bottom: 32px; }
+        .tab-btn {
+            flex: 1; padding: 16px; border-radius: 20px; border: 1px solid var(--glass);
+            background: var(--glass); color: var(--text-muted); cursor: pointer;
+            transition: var(--transition); font-weight: 600;
+        }
+        .tab-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(0, 245, 160, 0.1); }
+
+        textarea {
+            width: 100%; background: #000; border: 1px solid var(--glass);
+            border-radius: 24px; padding: 20px; color: #fff; font-size: 1rem;
+            margin-bottom: 20px; resize: none; outline: none; transition: var(--transition);
+        }
+        textarea:focus { border-color: var(--accent); }
+
+        .quantum-btn {
+            width: 100%; padding: 20px; background: var(--accent); border: none;
+            border-radius: 24px; font-weight: 800; color: #000; cursor: pointer;
+            transition: var(--transition); text-transform: uppercase;
+        }
+        .quantum-btn:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+        .ad-container { margin: 30px 0; text-align: center; }
+        .results-grid { margin-top: 32px; display: flex; flex-direction: column; gap: 24px; }
+        .result-card { 
+            padding: 24px; background: var(--glass); border-radius: 32px; 
+            border: 1px solid rgba(255,255,255,0.03); transition: var(--transition);
+        }
+        .result-card:hover { border-color: var(--accent); transform: translateY(-5px); }
     </style>
 </head>
 <body>
 
-<div class="main-card">
-    <div class="flex-header">
-        <div style="display:flex; align-items:center; gap:10px;">
-            <div class="ceo-badge">FOUNDER</div>
-            <div class="founder-name">AAMAN KHAN</div>
+<div class="container">
+    <div class="glass-card">
+        <h1>OMNIVERSE X</h1>
+        <p>Professional Creative Intelligence Hub</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="audioTab" onclick="setTab('audio')">AUDIO ENGINE</button>
+            <button class="tab-btn" id="videoTab" onclick="setTab('video')">VISUAL ENGINE</button>
         </div>
-        <div class="lang-group">
-            <div data-lang="en" class="lang-btn active">EN</div>
-            <div data-lang="hi" class="lang-btn">HI</div>
+
+        <textarea id="searchInput" rows="2" placeholder="Search prompts (e.g. cinematic, dark, epic)..."></textarea>
+        <button class="quantum-btn" onclick="performSearch()">EXECUTE SCAN</button>
+
+        <div class="ad-container">
+            <script src="https://blessingrecordpleasant.com/c1/05/bf/c105bf7d5b616412ce83b78066174d6e.js"></script>
+        </div>
+
+        <div id="resultsContainer" class="results-grid"></div>
+        
+        <div class="ad-container">
+            <div id="container-94da5788a648a301a2d052b81e6cff75"></div>
+            <script>
+              atOptions = { 'key' : '94da5788a648a301a2d052b81e6cff75', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+            </script>
+            <script src="https://blessingrecordpleasant.com/94da5788a648a301a2d052b81e6cff75/invoke.js"></script>
         </div>
     </div>
-
-    <h1 id="mainTitle">OMNIVERSE X</h1>
-    <p class="mission" id="missionTxt">A high‑order creative ecosystem where AI Agents converge. Sovereign production pipelines for audio, visual, image and utility — engineered by Aaman Khan.</p>
-
-    <div class="pillar-grid">
-        <div class="pillar" onclick="window.location.href='music.html'">
-            <div class="pillar-icon">🎵</div>
-            <div class="pillar-title" data-en="AUDIO" data-hi="ध्वनि">AUDIO</div>
-        </div>
-        <div class="pillar" onclick="window.location.href='video.html'">
-            <div class="pillar-icon">🎬</div>
-            <div class="pillar-title" data-en="VISUAL" data-hi="दृश्य">VISUAL</div>
-        </div>
-        <div class="pillar" onclick="window.location.href='images.html'">
-            <div class="pillar-icon">🖼️</div>
-            <div class="pillar-title" data-en="IMAGE" data-hi="प्रतिबिंब">IMAGE</div>
-        </div>
-        <div class="pillar" onclick="window.location.href='utility.html'">
-            <div class="pillar-icon">⚙️</div>
-            <div class="pillar-title" data-en="UTILITY" data-hi="उपयोगिता">UTILITY</div>
-        </div>
-    </div>
-    <div class="footer-note">© 2026 Omniverse X | Aaman Khan. All systems operational.</div>
 </div>
 
 <script>
-    const langData = {
-        en: { title: "OMNIVERSE X", mission: "A high‑order creative ecosystem where AI Agents converge. Sovereign production pipelines for audio, visual, image and utility — engineered by Aaman Khan." },
-        hi: { title: "ओम्नीवर्स एक्स", mission: "एक उच्च-स्तरीय क्रिएटिव इकोसिस्टम जहाँ AI एजेंट एकत्रित होते हैं। ऑडियो, विजुअल, इमेज और यूटिलिटी के लिए संप्रभु प्रोडक्शन पाइपलाइन — अमन खान द्वारा निर्मित।" }
-    };
-
-    function switchLang(lang) {
-        document.getElementById("mainTitle").innerText = langData[lang].title;
-        document.getElementById("missionTxt").innerText = langData[lang].mission;
-        document.querySelectorAll(".pillar-title").forEach(el => el.innerText = el.dataset[lang]);
-        document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    let mode = 'audio';
+    function setTab(m) {
+        mode = m;
+        document.getElementById('audioTab').className = m === 'audio' ? 'tab-btn active' : 'tab-btn';
+        document.getElementById('videoTab').className = m === 'video' ? 'tab-btn active' : 'tab-btn';
     }
 
-    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", (e) => switchLang(e.target.dataset.lang)));
+    async function performSearch() {
+        const q = document.getElementById('searchInput').value;
+        const res = document.getElementById('resultsContainer');
+        res.innerHTML = 'Scanning Quantum Cluster...';
+        
+        const url = mode === 'audio' 
+            ? `https://itunes.apple.com/search?term=${q}&limit=6`
+            : `https://api.dailymotion.com/videos?search=${q}&limit=6`;
+            
+        const data = await (await fetch(url)).json();
+        res.innerHTML = '';
+        
+        const items = mode === 'audio' ? data.results : data.list;
+        items.forEach(item => {
+            res.innerHTML += `
+                <div class="result-card">
+                    <h3>${mode === 'audio' ? item.trackName : item.title}</h3>
+                    <button class="quantum-btn" style="margin-top:10px; padding:10px" onclick="window.open('${mode === 'audio' ? item.previewUrl : 'https://www.dailymotion.com/video/'+item.id}')">ACCESS RESOURCE</button>
+                </div>
+            `;
+        });
+    }
 </script>
 </body>
-</html>
+    </html>
+    
